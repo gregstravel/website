@@ -50,9 +50,9 @@ offers new Pages projects in the dashboard). `wrangler.jsonc` tells it to serve
 (gregstravel/website): Build command empty, Deploy command `npx wrangler deploy`.
 Every push to `main` goes live in about a minute.
 
-Custom domains: Worker → Settings → Domains & Routes → Add → Custom domain, for
-`gregstravelsma.com` and `www.gregstravelsma.com`; then redirect www to the
-bare domain with a Redirect Rule. After launch, verify the domain in Google
+Custom domains (`gregstravelsma.com` and `www.`) are listed under `routes` in
+`wrangler.jsonc`; Cloudflare sets up their DNS and certificates on deploy.
+www redirects to the bare domain with a Redirect Rule in the dashboard. After launch, verify the domain in Google
 Search Console and submit `https://gregstravelsma.com/sitemap.xml`.
 
 ## Email
