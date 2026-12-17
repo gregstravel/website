@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="36 22 128 174" role="img" aria-label="Greg's Travel">
+  <path d="M100 192C62 144 40 118 40 86A60 60 0 1 1 160 86C160 118 138 144 100 192Z" fill="#1F5FA8"/>
+  <circle cx="100" cy="86" r="44" fill="#FFF7EC"/>
+  <circle cx="100" cy="78" r="20" fill="#F28C28"/>
+  <path d="M64 106V88Q64 80 72 80H116L130 94Q136 96 136 102V106Z" fill="#D7372F"/>
+  <path d="M72 85H86V93H72ZM90 85H104V93H90ZM108 85H115L123 93H108Z" fill="#FFF7EC"/>
+  <circle cx="80" cy="107" r="7" fill="#16324F"/>
+  <circle cx="120" cy="107" r="7" fill="#16324F"/>
+  <circle cx="80" cy="107" r="2.5" fill="#FFF7EC"/>
+  <circle cx="120" cy="107" r="2.5" fill="#FFF7EC"/>
+  <path d="M70 115.5H130" stroke="#16324F" stroke-width="3" stroke-linecap="round"/>
+</svg>
