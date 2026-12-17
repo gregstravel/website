@@ -1,8 +1,8 @@
 # gregstravelsma.com
 
 Static site for Greg's Travel San Miguel de Allende. Plain HTML and CSS with no
-build step, hosted on Cloudflare Pages from Greg's private GitHub repo. Only the
-`site/` folder is published.
+build step, hosted on Cloudflare (a static-assets Worker) from Greg's private GitHub repo.
+Only the `site/` folder is published.
 
 ```
 site/index.html       English page (the default, served at /)
@@ -13,6 +13,7 @@ site/brand/           logo, favicon, touch icon, share.jpg (link preview, 1200x6
 site/photos/          site photos
 site/robots.txt       points search engines at the sitemap
 site/sitemap.xml      both pages, with their language pairs
+wrangler.jsonc        Cloudflare config: serve site/, use the 404 pages
 incoming/             Greg's original photos (not committed, see .gitignore)
 ```
 
@@ -43,14 +44,16 @@ best with a multiple of 3 photos. If you change the hero or tour photos, check
 
 ## Deploy
 
-Cloudflare → Workers & Pages → Create → Pages → Connect to Git → Greg's repo.
-Framework preset: None. Build command: empty. Build output directory: `site`.
+Hosted as a Cloudflare **Worker with static assets** (Cloudflare no longer
+offers new Pages projects in the dashboard). `wrangler.jsonc` tells it to serve
+`site/` and to use our 404 pages. The Worker is connected to Greg's GitHub repo
+(gregstravel/website): Build command empty, Deploy command `npx wrangler deploy`.
 Every push to `main` goes live in about a minute.
 
-Custom domains (in the Pages project): add `gregstravelsma.com` and
-`www.gregstravelsma.com`, then redirect www to the bare domain with a Redirect
-Rule. After launch, verify the domain in Google Search Console and submit
-`https://gregstravelsma.com/sitemap.xml`.
+Custom domains: Worker → Settings → Domains & Routes → Add → Custom domain, for
+`gregstravelsma.com` and `www.gregstravelsma.com`; then redirect www to the
+bare domain with a Redirect Rule. After launch, verify the domain in Google
+Search Console and submit `https://gregstravelsma.com/sitemap.xml`.
 
 ## Email
 

@@ -1,0 +1,10 @@
+// Cloudflare Workers static site: serves only the site/ folder, no Worker code.
+{
+  "name": "gregstravelsma",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./site",
+    // unknown addresses get the nearest 404.html (site/es/404.html under /es/)
+    "not_found_handling": "404-page"
+  }
+}
