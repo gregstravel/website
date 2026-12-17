@@ -2,6 +2,11 @@
 {
   "name": "gregstravelsma",
   "compatibility_date": "2026-12-01",
+  // Cloudflare sets up DNS and certificates for these on each deploy
+  "routes": [
+    { "pattern": "gregstravelsma.com", "custom_domain": true },
+    { "pattern": "www.gregstravelsma.com", "custom_domain": true }
+  ],
   "assets": {
     "directory": "./site",
     // unknown addresses get the nearest 404.html (site/es/404.html under /es/)
